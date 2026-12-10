@@ -24,8 +24,8 @@ npm dependencies**, so there is nothing to install and nothing to pin besides No
 CI uses Node 20).
 
 ```bash
-git clone https://github.com/haydenYang666/SYSEN5151-Lab0-FIVE-GUYS.git
-cd SYSEN5151-Lab0-FIVE-GUYS
+git clone https://github.com/sysen5151-fall2026/TEAM15.git
+cd TEAM15
 npm test           # 64 checks, all with mocked APIs (no key, no network):
                    #   12 need-linked acceptance (N/SR) + 5 contract (C) + 17 F.2.5 requirement (CRD/SR)
                    #   + 9 agent (A) + 7 speech-to-text (S) + 4 UC.2 (U) + 11 system requirement (SyRD)
