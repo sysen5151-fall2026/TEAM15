@@ -1,6 +1,6 @@
 # Demonstration script (UC.1 primary, UC.2 secondary)
 
-Setup: `npm start`, then open `http://localhost:3000/caller.html` (Citizen phone) and `http://localhost:3000/`
+Setup: `npm start`, then open `http://localhost:3000/frontend/caller.html` (Citizen phone) and `http://localhost:3000/`
 (Coordinator console) side by side. With `ANTHROPIC_API_KEY` set the console shows the Claude agent; without it the
 keyword stub runs and every step below still works.
 
