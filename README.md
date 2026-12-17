@@ -26,7 +26,7 @@ CI uses Node 20).
 ```bash
 git clone https://github.com/sysen5151-fall2026/TEAM15.git
 cd TEAM15
-npm test           # 64 checks, all with mocked APIs (no key, no network):
+npm test           # 65 checks, all with mocked APIs (no key, no network):
                    #   12 need-linked acceptance (N/SR) + 5 contract (C) + 17 F.2.5 requirement (CRD/SR)
                    #   + 9 agent (A) + 7 speech-to-text (S) + 4 UC.2 (U) + 11 system requirement (SyRD)
 npm start          # http://localhost:3000 coordinator console, http://localhost:3000/frontend/caller.html citizen phone
