@@ -1,6 +1,7 @@
 # ADR 0006 — Speech-to-text through a hosted transcription API (provisional)
 
-Date: 2026-11-22 · Status: accepted, provisional · Context: System Analysis trade study (Lab Manual Ch. 11),
+Date: 2026-11-22, revised 2026-12-17 · Status: **amended 2026-12-17** — the Decision below is kept as history and is
+superseded by the Revision at the end of this record · Context: System Analysis trade study (Lab Manual Ch. 11),
 Innoslate Decision D.1 *Speech-to-Text Approach*
 
 ## Context
@@ -70,3 +71,47 @@ If A3 is chosen instead, S.1.1 needs no budget and the Week 10 split can stay.
 
 ## Model entities affected
 Decision D.1 (Justification, Assumptions), S.1.1.A1–A3, criteria C1–C5, S.1.1, UC.1.2; SyRD 2.1.8, 2.2.2, 2.5.1.
+
+---
+
+## Revision 2026-12-17 — A3 preferred; A2 kept as the provisional implementation (supersedes "Decision")
+
+### Why the decision was revisited
+Grader feedback on the System Analysis report questioned (1) placing C1 *time to transcript* in the Large-swing column
+although the measured values of the three alternatives differ by only 5 points on the value scale (100, 97, 95), and
+(2) selecting an alternative that did not rank first. The team re-placed C1 at High importance / **Small** swing (raw
+weight 100 → 30); the other four placements are unchanged. Nothing was re-measured: the spike data above stand.
+
+### Revised weights and values (Final Project Report, Section 8.5–8.7)
+Normalized weights: C4 0.323, C2 0.258, C3 0.194, C5 0.129, C1 0.097.
+
+| | A1 Browser speech | A2 Hosted API | A3 Local open-source model |
+|---|---|---|---|
+| Weighted value (0–100) | 21.3 | 68.7 | **73.7** |
+| 36-month LCC (USD) | 2,835 | 6,283 | 6,573 |
+| Value per USD 1,000 | 7.5 | 10.9 | **11.2** |
+
+One-at-a-time sensitivity: A3 stays first unless the C2 weight exceeds 0.34 or the C4 weight falls below 0.19
+(A2 then ranks first); C1 would have to exceed 0.74.
+
+### Revised decision
+- **Preferred alternative: A3, local open-source model** (S.1.1.A3) — highest weighted value and best value for cost.
+- **Delivered implementation: A2, hosted transcription API** (S.1.1.A2, pull request #13) stays in the product as the
+  **provisional** implementation. It had the best key-field accuracy (7/10 vs 4/10), the criterion most directly tied to
+  the top risk TR.1, costs about USD 2.70/month within the S.1.1 share, and its LCC is close to A3's.
+- **A1** is not adopted (zero degraded-network value, 50 % key-field accuracy, no Edge/Firefox support).
+
+### Condition for replacing A2 with A3
+A3 has been measured only on a desktop GPU, and Citizens call from phones. Before any replacement:
+1. repeat the spike on at least one Android phone and one iPhone (same ten storm-call scripts);
+2. recalculate the value model with the measured time to transcript and key-field accuracy;
+3. replace A2 with A3 only if A3's key-field accuracy on the phones is acceptable **and** its median time to
+   transcript is below about **5.9 s** (with all other values unchanged, A2 overtakes A3 above that time).
+
+Replacing A2 then requires the work listed under "What the losing alternatives would have required" (A3: model loading
+and caching, web-worker inference, WebGPU/WASM fallback, ~30 h). With A3, S.1.1 needs no model budget and its USD 5
+share can return to S.1.2/S.1.4.
+
+### Model entities updated
+Decision D.1 (Description, Justification, Assumptions) records A3 as preferred and A2 as the provisional
+implementation; TR.9 renamed *Telephony Not Implemented* (speech input is built; only the telephone line is missing).
