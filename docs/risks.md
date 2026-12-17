@@ -50,7 +50,7 @@ Manual 12.1.1 (interaction missing, late, degraded, under extreme conditions, de
 | TR.2 | A team's pushed status (IO.4) is stale, so F.2.4 recommends a unit that is busy or snowed in. | Data quality · Operations | F.2.3, F.2.4, S.1.3, IO.3, IO.4, UC.1.7, UC.1.8; ADR 0005 | 3 | 4 | 3 | 2 | 4 | Moderate |
 | TR.5 | The network to a rescue team drops during the storm, the order (IO.7) or acknowledgment (IO.8) is lost, and the coordinator thinks the team is on its way. | Availability · Operations | F.2.5.2, F.2.5.3, S.1.5.3, IO.7, IO.8; SyRD 2.1.7, CRD 2.2.2 (not built) | 2 | 5 | 3 | 2 | 5 | Moderate |
 | TR.8 | One coordinator reviews and approves every recommendation (UC.1.13–1.14). This step was never simulated under peak call volume and may become the bottleneck, pushing response time past the 4.62 min 911 baseline. | Performance · Operations | F.2.5.1, IO.6, UC.1.13, UC.1.14 | 3 | 4 | 2 | 1 | 4 | Moderate |
-| TR.9 | Telephony and speech-to-text are not built, so the 5-second answer requirement can't be verified. Transcript input is allowed for the integrated build (ADR 0005). | Technical · Development | UC.1.1–UC.1.3; SyRD 2.1.8 | 4 | 3 | 2 | 2 | 3 | Moderate |
+| TR.9 | Telephony Not Implemented: the caller page supports browser speech input (hosted transcription, ADR 0006) with a typed fallback, but no telephone line or telephony service is connected, so the 5-second call-answer requirement (SyRD 2.1.8) cannot be fully verified. Status: Open. | Technical · Development | UC.1.1–UC.1.3; SyRD 2.1.8 | 4 | 2 | 2 | 2 | 2 | Moderate |
 
 Why we rated them this way:
 
@@ -63,10 +63,11 @@ Why we rated them this way:
   only, not the team acknowledgment.
 - **TR.8** – The 8.83 min surge figure in the M&S report is for conventional 911 (UC.4), where the surge was put on
   call-taker queuing. UC.1 was never run under surge, so this is an untested bottleneck, not a measured one (L=3).
-- **TR.9** – Voice intake probably won't be built this term (L=4), but the build runs on transcripts, so the cost is
-  an unverified requirement rather than a failed demo (Tech=3, Sched=2).
-  Status: speech-to-text has since been built (PR #13, ADR 0006) and measured at 0.83 s on a desktop; telephony is
-  still out of scope. Re-rate TR.9 at the next review.
+- **TR.9** – Telephony Not Implemented. A phone line is unlikely to be connected in this project (L=4). Speech input
+  (PR #13, ADR 0006, measured at 0.83 s median on a desktop) and the typed fallback both work, so the effect is an
+  unverified call-answer time rather than a lost call (Tech=2, Sched=2, Cost=2, I=2). Re-rated 2026-12-17 (was
+  *Voice Intake Not Implemented*, Tech=3, I=3, rated before speech input existed). Stays open until a telephone line
+  is connected and SyRD 2.1.8 is measured.
 
 Other risks already in the model from the requirements work: TR.3 approval/assignment mismatch (F.2.5.1, IO.6),
 TR.4 invalid acknowledgment (F.2.5.3, IO.8), TR.6 automation bias (F.2.4, UC.1.13), TR.7 model and code drifting
