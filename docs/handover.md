@@ -5,7 +5,7 @@ For someone outside the team who has to install, run and look after RescuTech. B
 ## Install and operate
 1. Install Node.js 18 or newer. Nothing else: the repository has no npm dependencies.
 2. `git clone https://github.com/sysen5151-fall2026/TEAM15.git && cd TEAM15`
-3. `npm test` — 64 checks with mocked APIs; all must pass.
+3. `npm test` — 65 checks with mocked APIs; all must pass.
 4. `npm start` — console at `http://localhost:3000/`, caller phone at `http://localhost:3000/frontend/caller.html`.
 5. Follow `docs/demo-script.md` for UC.1 and UC.2. Without keys the keyword structurer runs (cards show RULES).
 6. Optional: set `ANTHROPIC_API_KEY` (and `OPENAI_API_KEY`) in the server environment only, restart, and check
